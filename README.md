@@ -59,7 +59,7 @@ Requiere los secretos `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` y `AWS_SESSIO
 ## Limitaciones
 - **Publicación best-effort**: el evento se envía a SQS justo después del commit (`@TransactionalEventListener(AFTER_COMMIT)`). Si SQS falla, se registra el error en el log y el reporte queda guardado, pero **no se reintenta** ni se republica (no hay patrón outbox). Un reporte puede quedar sin foco en `ms-monitoreo`.
 - Si el proceso cae entre el commit y el envío, el evento también se pierde.
-- No se probó contra una cola SQS real en este repositorio; el cliente SQS se verifica solo con un publicador simulado.
+- Los tests automáticos usan un publicador simulado. El envío a SQS real se probó aparte, en AWS, con `scripts/e2e.sh` de `incendios-infra`.
 
 ## Uso de IA
 Código y documentación desarrollados con apoyo de Claude (Anthropic).
