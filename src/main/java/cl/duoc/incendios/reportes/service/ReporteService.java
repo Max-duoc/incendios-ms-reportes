@@ -82,6 +82,6 @@ public class ReporteService {
     }
 
     private RecursoNoEncontradoException noEncontrado(Long id) {
-        return new RecursoNoEncontradoException("Reporte " + id + " no encontrado");
+        return new RecursoNoEncontradoException("Reporte " + id + " no existe");
     }
 }
